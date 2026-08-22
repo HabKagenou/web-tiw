@@ -1,0 +1,456 @@
+/* =========================================
+   Variables & Reset
+   ========================================= */
+:root {
+    --bg-dark: #0a0a14;
+    --bg-navy: #101424;
+    --soft-blue: #8ca8f9;
+    --soft-lavender: #b5a6f5;
+    --card-bg: rgba(18, 22, 40, 0.88);
+    --card-border: rgba(140, 168, 249, 0.12);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --font-ui: 'Geist', sans-serif;
+    --font-hand: 'Caveat', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100vh;
+}
+
+body {
+    background: #0a0a14;
+    background: linear-gradient(135deg, #0a0a14, #101424);
+    color: var(--text-main);
+    font-family: var(--font-ui);
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   Welcome Screen - FIXED (Slide dari ATAS)
+   ========================================= */
+.welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #0a0a14;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.7s ease;
+    will-change: transform, opacity;
+}
+
+/* Saat di-slide, bergerak ke ATAS (bukan bawah) */
+.welcome-screen.slide-up {
+    transform: translateY(-100vh);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.welcome-content {
+    text-align: center;
+    padding: 20px;
+    max-width: 90vw;
+}
+
+.glow-text {
+    font-family: var(--font-hand);
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    color: #fff;
+    text-shadow: 0 0 20px rgba(181, 166, 245, 0.4);
+    margin-bottom: 8px;
+}
+
+.welcome-content p {
+    color: var(--soft-lavender);
+    margin-bottom: 35px;
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    opacity: 0.85;
+}
+
+.open-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(181, 166, 245, 0.3);
+    color: var(--soft-lavender);
+    padding: 12px 32px;
+    font-size: 1rem;
+    font-family: var(--font-ui);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.open-btn:active {
+    transform: scale(0.95);
+}
+
+/* =========================================
+   Marquee
+   ========================================= */
+.marquee-container {
+    background: rgba(10, 10, 20, 0.85);
+    border-bottom: 1px solid rgba(140, 168, 249, 0.08);
+    padding: 6px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    z-index: 1;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee-scroll 18s linear infinite;
+    padding-left: 100%;
+    will-change: transform;
+}
+
+.marquee-item {
+    font-size: 0.75rem;
+    color: var(--soft-blue);
+    letter-spacing: 1.5px;
+    margin-right: 25px;
+    opacity: 0.75;
+    font-weight: 500;
+}
+
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* =========================================
+   Main Container
+   ========================================= */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 35px 16px 50px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    will-change: transform, opacity;
+}
+
+.container.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   Header
+   ========================================= */
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.main-title {
+    font-family: var(--font-hand);
+    font-size: clamp(2.5rem, 7vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, var(--soft-lavender));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 20px;
+    padding: 0 10px;
+    line-height: 1.6;
+}
+
+.music-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(16, 20, 36, 0.8);
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1px solid var(--card-border);
+    color: var(--soft-blue);
+    font-size: 0.75rem;
+}
+
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+}
+
+.bar {
+    width: 2px;
+    background: var(--soft-blue);
+    animation: sound-bars 1s ease-in-out infinite;
+}
+
+.bar:nth-child(1) { height: 6px; animation-delay: 0.1s; }
+.bar:nth-child(2) { height: 10px; animation-delay: 0.3s; }
+.bar:nth-child(3) { height: 5px; animation-delay: 0.5s; }
+
+@keyframes sound-bars {
+    0%, 100% { transform: scaleY(0.5); }
+    50% { transform: scaleY(1); }
+}
+
+/* =========================================
+   Cards Grid
+   ========================================= */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.note-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-deco {
+    position: absolute;
+    color: var(--soft-lavender);
+    opacity: 0.25;
+    font-size: 0.7rem;
+    top: 12px;
+    right: 14px;
+}
+
+.note-header {
+    font-size: 0.7rem;
+    color: var(--soft-lavender);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+/* =========================================
+   Note Body
+   ========================================= */
+.note-body {
+    font-family: var(--font-hand);
+    color: #ffffff;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.note-body p {
+    font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+    margin-bottom: 2px;
+}
+
+.note-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* Special Card (Card 4) */
+.special-card {
+    border-color: rgba(181, 166, 245, 0.25);
+    background: rgba(18, 22, 40, 0.92);
+}
+
+.special-body p {
+    font-size: clamp(0.95rem, 2.5vw, 1.3rem);
+    line-height: 1.4;
+    margin-bottom: 1px;
+}
+
+.special-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   Footer Card
+   ========================================= */
+.note-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 14px;
+}
+
+.note-footer i {
+    color: var(--soft-blue);
+    font-size: 0.65rem;
+}
+
+/* =========================================
+   Final Section
+   ========================================= */
+.final-section {
+    text-align: center;
+    padding: 30px 0 20px;
+}
+
+.final-text {
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-size: clamp(0.85rem, 1.8vw, 1rem);
+}
+
+.final-text.highlight {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
+    color: var(--soft-lavender);
+    margin: 10px 0;
+}
+
+/* =========================================
+   Footer
+   ========================================= */
+.footer {
+    text-align: center;
+    border-top: 1px dashed rgba(140, 168, 249, 0.15);
+    padding-top: 25px;
+}
+
+.footer p {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.footer .signature {
+    font-family: var(--font-hand);
+    font-size: 1.8rem;
+    color: var(--soft-lavender);
+    margin-top: 10px;
+    display: inline-block;
+}
+
+/* =========================================
+   Scroll Reveal
+   ========================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   Responsive - Desktop & Tablet
+   ========================================= */
+@media (min-width: 600px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .special-card {
+        grid-column: 1 / -1;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .note-card {
+        padding: 26px 22px;
+    }
+    
+    .note-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+    }
+}
+
+@media (min-width: 900px) {
+    .cards-grid {
+        gap: 22px;
+    }
+    
+    .note-body p {
+        font-size: 1.5rem;
+    }
+    
+    .special-body p {
+        font-size: 1.3rem;
+    }
+}
+
+/* =========================================
+   Mobile Optimization (HP Low-End)
+   ========================================= */
+@media (max-width: 480px) {
+    .container {
+        padding: 25px 12px 35px;
+    }
+    
+    .note-card {
+        padding: 18px 14px;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(18, 22, 40, 0.94);
+    }
+    
+    .note-body p {
+        font-size: 1rem;
+    }
+    
+    .special-body p {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+    
+    .card-deco {
+        display: none;
+    }
+    
+    .music-indicator {
+        font-size: 0.65rem;
+        padding: 5px 12px;
+    }
+    
+    .marquee-item {
+        font-size: 0.65rem;
+        margin-right: 18px;
+    }
+    
+    .final-section {
+        padding: 20px 0 15px;
+    }
+    
+    .footer .signature {
+        font-size: 1.5rem;
+    }
+    
+    .main-title {
+        font-size: 2.2rem;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+}
